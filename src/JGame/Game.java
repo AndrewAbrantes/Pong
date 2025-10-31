@@ -62,7 +62,6 @@ public class Game extends JFrame implements KeyListener {
 
 
         // create the time for the screen that will run FPS amount of times, every time the timer runs it will call update on all added objects 
-
         this.onRefresh = new Timer((int)((double)Constants.MS_PER_SECOND/this.RefreshRate), 
 
         new ActionListener() {
@@ -70,7 +69,9 @@ public class Game extends JFrame implements KeyListener {
             @Override
             public void actionPerformed(ActionEvent e) {
 
+
                 // calculates delay in between frames
+                double timerStart = (double)System.nanoTime() / Constants.NANO_PER_MS;
                 frameEnd = (double)System.nanoTime() / Constants.NANO_PER_MS;
                 delay = frameEnd - frameStart;
                 frameStart = frameEnd;
@@ -107,6 +108,12 @@ public class Game extends JFrame implements KeyListener {
                         }
                         for (KeyEvent key : getReleaseBuffer()) {
                             o.onKeyReleased(key);
+                        }
+
+                        for (GameObject collider : Game.this.screen.getObjects()) {
+                            if (collider!=o && o.checkForCollision(collider)) {
+                                o.onCollision(collider);
+                            }
                         }
 
                         o.Update(Game.this, delay);
@@ -155,8 +162,12 @@ public class Game extends JFrame implements KeyListener {
                     
                     System.out.println("FPS: "+counter);
                     counter = 0;
-                    System.gc();
+                    // System.gc();
                 }
+
+                double timerEnd = (double)System.nanoTime() / Constants.NANO_PER_MS;
+                System.out.println("Frame Time: " + (timerEnd - timerStart));
+                System.out.println("Delay: " + (delay));
           
 
             }
@@ -210,6 +221,9 @@ public class Game extends JFrame implements KeyListener {
         }
         this.setVisible(true);
         this.onRefresh.start();
+        
+        
+        
         
     }
 

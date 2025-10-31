@@ -1,15 +1,11 @@
 package src.JGame;
 
 import java.awt.BasicStroke;
-import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
-import java.awt.Image;
 import java.awt.RenderingHints;
-import java.awt.image.VolatileImage;
 import java.util.ArrayList;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 public class Screen extends JPanel{
@@ -36,7 +32,7 @@ public class Screen extends JPanel{
 
 
     public final void addObject(GameObject o) {
-        if (inUpdate) {
+        if (this.inUpdate) {
             this.add_buffer.add(o);
         }
         else {
@@ -53,7 +49,7 @@ public class Screen extends JPanel{
     }
 
     public final void removeObject(GameObject o) {
-        if (inUpdate) {
+        if (this.inUpdate) {
             this.remove_buffer.add(o);
         }
         else {
@@ -69,7 +65,7 @@ public class Screen extends JPanel{
 
     // This function should not be called outside of game timer
     public final void removeBuffer() {
-        this.objects.removeAll(remove_buffer);
+        this.objects.removeAll(this.remove_buffer);
         this.remove_buffer.clear();
     }
 

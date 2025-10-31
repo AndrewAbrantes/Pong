@@ -33,7 +33,7 @@ public abstract class GameObject extends JComponent {
     private BufferedImage scaledImage = null;
     private ArrayList<String> tags = new ArrayList<>();
     private int quality;
-    private CollisionShape shape;
+    private CollisionShape shape = CollisionShape.Rectangle;
     private boolean hover = false;
     private boolean isText = false;
     private String text = "";
@@ -143,10 +143,17 @@ public abstract class GameObject extends JComponent {
 
     public final boolean checkForCollision(GameObject o) {
 
-        if (o.getCollisionShape() == CollisionShape.Rectangle) {
-            return false;
-        }
-        return false;
+        // if (o.getCollisionShape() == CollisionShape.Rectangle) {
+        //     return (this.getPosition().getX() + this.Width()/2 >= o.getPosition().getX() - (o.Width()/2) &&
+        //             this.getPosition().getX() - this.Width()/2 <= o.getPosition().getX() + (o.Width()/2) &&
+        //             this.getPosition().getY() + this.Height()/2 >= o.getPosition().getY() - (o.Height()/2) &&
+        //             this.getPosition().getY() - this.Height()/2 <= o.getPosition().getY() + (o.Height()/2));
+        // }
+        // return false;
+            return (this.getPosition().getX() + this.Width()/2 >= o.getPosition().getX() - (o.Width()/2) &&
+                    this.getPosition().getX() - this.Width()/2 <= o.getPosition().getX() + (o.Width()/2) &&
+                    this.getPosition().getY() + this.Height()/2 >= o.getPosition().getY() - (o.Height()/2) &&
+                    this.getPosition().getY() - this.Height()/2 <= o.getPosition().getY() + (o.Height()/2));
     }
 
     public final void setDrawable(boolean drawable) {
